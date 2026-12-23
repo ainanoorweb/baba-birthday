@@ -131,7 +131,7 @@ const sides = [
   `<div class="in"><h3>Reasons I am grateful for you</h3><ul>${C.reasons.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`,
   `<div class="four">${at0.four.map(i => `<div>${pic(i)}</div>`).join("")}</div>`,
   pic(at0.quote) + `<div class="in quote"><h3>Wherever you are is home</h3></div>`,
-  `<div class="in"><h3>Four promises, yours to keep</h3><ul>${C.promises.map(p => `<li><b>${esc(p.title)}</b><span>${esc(p.note)}</span></li>`).join("")}</ul></div>`,
+  `<div class="in"><h3>My promises to you, ${papa}</h3><ul>${C.promises.map(p => `<li><b>${esc(p.title)}</b><span>${esc(p.note)}</span></li>`).join("")}</ul></div>`,
   `<div class="in fin"><h2>Here is to many more, ${papa}</h2></div>`
 ];
 $("book").innerHTML = [0, 1, 2, 3].map(i => `<div class="leaf"><div class="side">${sides[i * 2]}</div><div class="side b">${sides[i * 2 + 1]}</div></div>`).join("");

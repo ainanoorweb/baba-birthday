@@ -39,10 +39,10 @@ const CONFIG = {
   ],
 
   promises: [
-    { title: "A perfect cup of chai", note: "Brought to your chair" },
-    { title: "Patient phone help", note: "As many times as you like" },
-    { title: "An evening of your choice", note: "Your film, no arguments" },
-    { title: "A long walk together", note: "You choose the route" }
+    { title: "I will always be obedient", note: "Your words will guide me, and I will always respect them." },
+    { title: "I will fulfil your dreams", note: "Every dream you have seen for me, I will work hard to make true." },
+    { title: "I will make you proud", note: "You will always be able to say, with a smile, that I am your daughter." },
+    { title: "I will always stand by you", note: "You have taken care of me all my life. Now it is my turn." }
   ],
 
   chat: [

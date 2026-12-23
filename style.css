@@ -107,3 +107,4 @@ footer{background:var(--night);color:#fff;padding:36px max(5vw,20px);display:fle
 @media(max-width:700px){#ribbon{height:650px}#strip{height:380px;width:858px;right:auto;left:50%;margin-left:-520px}
 #pins{height:1290px}.pol{width:46%}#grid{grid-template-columns:1fr 1.6fr 1fr;gap:5px}#pass{height:860px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#balloons,#count{display:none}#wall{height:100vh}}
+@media(max-width:480px){#shelf{height:calc(var(--w)*1.56)}.in h3{font-size:33px;margin-bottom:14px}}
