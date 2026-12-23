@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy birthday Papa</title>
+<meta name="claude:search" content="A cute illustrated birthday card website for a father. Visitors blow out the candles on a cake shared by two cartoon bears, play the birthday tune, read a letter, pop balloons with messages, follow a small bear story and use gift coupons. Bright yellow, pink and coral cartoon style. Also: birthday wish page, digital greeting card for dad.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <svg class="land" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="600" cy="430" r="330" fill="#ffdf70"/><circle cx="600" cy="430" r="240" fill="#ffec9f"/>
+    <g fill="#fff"><path d="M90 250a34 34 0 0 1 62-20 44 44 0 0 1 80 12 26 26 0 0 1 4 52H100a24 24 0 0 1-10-44z"/><path d="M930 190a30 30 0 0 1 56-18 40 40 0 0 1 74 12 24 24 0 0 1 2 48H940a22 22 0 0 1-10-42z"/></g>
+    <path d="M0 520Q190 380 420 490T860 470T1200 450V700H0z" fill="#ffb3c1"/>
+    <path d="M0 590Q260 470 560 560T1200 540V700H0z" fill="#ff8fa3"/>
+    <path d="M0 640Q330 560 640 610T1200 600V700H0z" fill="#ff6f59"/>
+    <g fill="#fff3c4"><circle cx="90" cy="655" r="7"/><circle cx="210" cy="630" r="5"/><circle cx="1010" cy="640" r="7"/><circle cx="1120" cy="660" r="5"/><circle cx="900" cy="668" r="5"/></g>
+  </svg>
+  <div class="bunting" id="bunting" aria-hidden="true"></div>
+  <nav aria-label="Sections">
+    <a href="#letter">Letter</a><a href="#balloons">Balloons</a><a href="#story">Story</a><a href="#coupons">Coupons</a>
+  </nav>
+  <div class="hello">
+    <h1>Happy birthday, <span data-papa>Papa</span>!</h1>
+    <p id="wish" role="status">Make a wish, then tap the candles.</p>
+  </div>
+  <svg id="party" viewBox="0 0 640 400" role="img" aria-label="Papa Bear and Baby Bear sitting on a picnic blanket with a birthday cake"></svg>
+  <div class="acts">
+    <button id="blow">Blow out the candles</button>
+    <button id="tune" class="alt" aria-pressed="false">Play the birthday tune</button>
+  </div>
+</header>
+
+<main>
+  <section id="letter" class="pink">
+    <div class="env">
+      <article class="paper">
+        <h2>Dear <span data-papa>Papa</span>,</h2>
+        <div id="lines"></div>
+        <p class="sign">With all my love,<br><b data-from>Aapki beti</b></p>
+      </article>
+      <svg viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L350 130L700 0V210H0z" fill="#ff6f59"/><path d="M0 210L290 108L350 130L410 108L700 210z" fill="#f2553f"/></svg>
+      <svg class="seal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#ffcf3f"/><path d="M40 60C8 38 24 18 40 32C56 18 72 38 40 60z" fill="#47183a"/></svg>
+    </div>
+  </section>
+
+  <section id="balloons" class="blue">
+    <h2>Pop a balloon, find a reason</h2>
+    <p id="left" role="status"></p>
+    <div id="pop"></div>
+  </section>
+
+  <section id="story" class="berry">
+    <h2>A very short bear story</h2>
+    <div id="scenes"></div>
+  </section>
+
+  <section id="coupons" class="yellow">
+    <h2>Your birthday coupons</h2>
+    <p>Tap one when you want to use it. They never expire.</p>
+    <div id="tickets"></div>
+  </section>
+</main>
+
+<footer>
+  <svg id="bye" viewBox="0 0 320 190" aria-hidden="true"></svg>
+  <h2>Love you, <span data-papa>Papa</span></h2>
+  <p>Made for you by <span data-from>Aapki beti</span></p>
+  <button id="again">More confetti</button>
+</footer>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
