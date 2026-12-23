@@ -4,4 +4,5 @@ A cinematic birthday surprise: curtains, a countdown and balloons, then a moving
 
 - **Change the words:** edit `config.js`. Add his age there to show it after the countdown.
 - **Add photos:** put them in a `photos` folder and set `src: "photos/1.jpg"` in the `photos` part of `config.js`.
+- **See it live:** https://ainanoorweb.github.io/papa-birthday/
 - **Run it:** open `index.html` in a browser. There is nothing to install.
