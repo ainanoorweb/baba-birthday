@@ -4,74 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Happy birthday Papa</title>
-<meta name="claude:search" content="A cute illustrated birthday card website for a father. Visitors blow out the candles on a cake shared by two cartoon bears, play the birthday tune, read a letter, pop balloons with messages, follow a small bear story and use gift coupons. Bright yellow, pink and coral cartoon style. Also: birthday wish page, digital greeting card for dad.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<meta name="claude:search" content="An elegant birthday tribute website for a father, built around an illustrated wristwatch that shows the real time. Visitors read a letter, see three moments of the day, read reasons for thanks, keep four promises and blow out a candle. Deep burgundy and white with fine serif lettering. Also: birthday wish page, digital greeting card for dad.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="confetti" aria-hidden="true"></canvas>
-
-<header class="hero">
-  <svg class="land" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="600" cy="430" r="330" fill="#ffdf70"/><circle cx="600" cy="430" r="240" fill="#ffec9f"/>
-    <g fill="#fff"><path d="M90 250a34 34 0 0 1 62-20 44 44 0 0 1 80 12 26 26 0 0 1 4 52H100a24 24 0 0 1-10-44z"/><path d="M930 190a30 30 0 0 1 56-18 40 40 0 0 1 74 12 24 24 0 0 1 2 48H940a22 22 0 0 1-10-42z"/></g>
-    <path d="M0 520Q190 380 420 490T860 470T1200 450V700H0z" fill="#ffb3c1"/>
-    <path d="M0 590Q260 470 560 560T1200 540V700H0z" fill="#ff8fa3"/>
-    <path d="M0 640Q330 560 640 610T1200 600V700H0z" fill="#ff6f59"/>
-    <g fill="#fff3c4"><circle cx="90" cy="655" r="7"/><circle cx="210" cy="630" r="5"/><circle cx="1010" cy="640" r="7"/><circle cx="1120" cy="660" r="5"/><circle cx="900" cy="668" r="5"/></g>
-  </svg>
-  <div class="bunting" id="bunting" aria-hidden="true"></div>
+<header class="hero" id="top">
   <nav aria-label="Sections">
-    <a href="#letter">Letter</a><a href="#balloons">Balloons</a><a href="#story">Story</a><a href="#coupons">Coupons</a>
+    <a href="#letter">Letter</a><a href="#moments">Moments</a><a href="#reasons">Reasons</a><a href="#promises">Promises</a><a href="#wish">Wish</a>
   </nav>
-  <div class="hello">
-    <h1>Happy birthday, <span data-papa>Papa</span>!</h1>
-    <p id="wish" role="status">Make a wish, then tap the candles.</p>
+  <div class="intro">
+    <h1>Happy birthday, <span data-papa>Papa</span></h1>
+    <p>The finest thing you ever gave me was your time. Today, a little of mine is for you.</p>
+    <div class="acts"><a class="btn" href="#letter">Read my letter</a><button id="tune" class="line" aria-pressed="false">Play the music</button></div>
   </div>
-  <svg id="party" viewBox="0 0 640 400" role="img" aria-label="Papa Bear and Baby Bear sitting on a picnic blanket with a birthday cake"></svg>
-  <div class="acts">
-    <button id="blow">Blow out the candles</button>
-    <button id="tune" class="alt" aria-pressed="false">Play the birthday tune</button>
-  </div>
+  <svg id="watch" viewBox="0 0 600 900" role="img" aria-label="A steel wristwatch with a leather strap, showing the current time"></svg>
 </header>
 
 <main>
-  <section id="letter" class="pink">
-    <div class="env">
-      <article class="paper">
-        <h2>Dear <span data-papa>Papa</span>,</h2>
-        <div id="lines"></div>
-        <p class="sign">With all my love,<br><b data-from>Aina Noor</b></p>
-      </article>
-      <svg viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L350 130L700 0V210H0z" fill="#ff6f59"/><path d="M0 210L290 108L350 130L410 108L700 210z" fill="#f2553f"/></svg>
-      <svg class="seal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#ffcf3f"/><path d="M40 60C8 38 24 18 40 32C56 18 72 38 40 60z" fill="#47183a"/></svg>
+  <section id="letter">
+    <h2>Dear <span data-papa>Papa</span>,</h2>
+    <div class="words">
+      <div id="lines"></div>
+      <p class="sign">With all my love,<b data-from>Aina Noor</b></p>
     </div>
   </section>
 
-  <section id="balloons" class="blue">
-    <h2>Pop a balloon, find a reason</h2>
-    <p id="left" role="status"></p>
-    <div id="pop"></div>
+  <section id="moments">
+    <h2>You were there at every hour</h2>
+    <div id="hours"></div>
   </section>
 
-  <section id="story" class="berry">
-    <h2>A very short bear story</h2>
-    <div id="scenes"></div>
+  <section id="reasons">
+    <h2>What I have never said often enough</h2>
+    <ul id="list"></ul>
   </section>
 
-  <section id="coupons" class="yellow">
-    <h2>Your birthday coupons</h2>
-    <p>Tap one when you want to use it. They never expire.</p>
-    <div id="tickets"></div>
+  <section id="promises">
+    <div class="top"><h2>Four promises, yours to keep</h2><p>Choose one whenever you like. They never expire.</p></div>
+    <div id="cards"></div>
+  </section>
+
+  <section id="wish">
+    <div>
+      <h2 id="said" role="status">Make a wish</h2>
+      <p id="hint">Take your time, then blow out the candle.</p>
+      <button id="blow" class="line">Blow out the candle</button>
+    </div>
+    <svg id="candle" viewBox="0 0 400 480" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop stop-color="#ffd9a0" stop-opacity=".55"/><stop offset=".4" stop-color="#e08a5a" stop-opacity=".2"/><stop offset="1" stop-color="#e08a5a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wax"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f0e4e0"/><stop offset="1" stop-color="#b99a98"/></linearGradient>
+        <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fff6df"/><stop offset=".7" stop-color="#ffc877"/><stop offset="1" stop-color="#e2703c"/></linearGradient>
+        <linearGradient id="dish"><stop stop-color="#f2f3f5"/><stop offset=".5" stop-color="#a9adb5"/><stop offset="1" stop-color="#62656d"/></linearGradient>
+      </defs>
+      <circle class="lit" cx="200" cy="150" r="200" fill="url(#glow)"/>
+      <ellipse cx="200" cy="446" rx="150" ry="20" fill="#1c0509"/>
+      <ellipse cx="200" cy="430" rx="124" ry="20" fill="url(#dish)"/><ellipse cx="200" cy="425" rx="106" ry="14" fill="#7d8088"/>
+      <path d="M164 212V424Q200 438 236 424V212z" fill="url(#wax)"/><ellipse cx="200" cy="212" rx="36" ry="9" fill="#fff3e6"/><ellipse cx="200" cy="213" rx="24" ry="5" fill="#ecd3c4"/>
+      <path d="M200 213q-3 -12 1 -24" fill="none" stroke="#2a1512" stroke-width="4" stroke-linecap="round"/>
+      <path class="lit flame" d="M200 96C222 134 226 156 219 177Q212 194 200 194T181 177C174 156 180 134 200 96z" fill="url(#fire)"/>
+      <path class="smoke" d="M201 184C182 160 220 140 202 112S216 66 200 36" fill="none" stroke="#d9c6c8" stroke-width="3" stroke-linecap="round"/>
+    </svg>
   </section>
 </main>
-
-<footer>
-  <svg id="bye" viewBox="0 0 320 190" aria-hidden="true"></svg>
-  <h2>Love you, <span data-papa>Papa</span></h2>
-  <p>Made for you by <span data-from>Aina Noor</span></p>
-  <button id="again">More confetti</button>
-</footer>
+<footer><p>Made with love for <span data-papa>Papa</span>, by <span data-from>Aina Noor</span></p><a href="#top">Back to top</a></footer>
 <script src="config.js"></script>
 <script src="script.js"></script>
 </body>
