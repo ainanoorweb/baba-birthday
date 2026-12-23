@@ -1,4 +1,4 @@
-# Happy birthday, Papa
+# Happy birthday, Baba
 
 A cinematic birthday surprise: curtains, a countdown and balloons, then a moving photo ribbon, polaroids to drag, a magazine to page through, a photo wall, a rub-to-reveal picture, a swinging badge and a phone that types messages.
 

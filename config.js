@@ -1,6 +1,6 @@
 // Everything personal lives here. Change only the text inside the quotes.
 const CONFIG = {
-  papa: "Papa",
+  papa: "Baba",
   from: "Aina Noor",
   age: "",        // write his new age, e.g. "55", to show it in big numbers after the countdown
 
@@ -41,7 +41,7 @@ const CONFIG = {
   ],
 
   chat: [
-    "Happy birthday, Papa",
+    "Happy birthday, Baba",
     "I wanted to make you something you could keep.",
     "Thank you for everything you do, and for everything you never mention.",
     "I love you. Now come and cut the cake."
