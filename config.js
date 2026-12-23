@@ -20,7 +20,7 @@ const CONFIG = {
   ],
 
   // Which picture goes where. 0 is the first picture in the list above.
-  places: { opening: 2, player: 3, cover: 3, page: 5, four: [0, 4, 2, 7], quote: 6, wall: [0, 3, 8, 6, 4, 1, 2], hidden: 8, badge: 1, phone: 4 },
+  places: { opening: 0, player: 3, cover: 3, page: 5, four: [0, 4, 2, 7], quote: 6, wall: [0, 3, 8, 6, 4, 1, 2], hidden: 8, badge: 1, phone: 4 },
 
   intro: "Every picture in this strip is a small thank you. For the time, the patience and all the things you did without being asked.",
 

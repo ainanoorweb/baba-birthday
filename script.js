@@ -9,7 +9,7 @@ document.title = `Happy birthday ${C.papa}`;
 $("intro").textContent = C.intro;
 $("big").textContent = C.age || C.papa;
 if (C.age) $("big").previousElementSibling.textContent = `Happy birthday, ${C.papa}`;
-if (!C.age && C.papa.length > 5) document.querySelector("h1").style.fontSize = `${125 / C.papa.length}vw`;
+$("stage").style.setProperty("--n", Math.max(5, $("big").textContent.length));
 
 // ---------- drawn pictures, coloured by the tone classes in style.css ----------
 const V = k => `fill="var(--${k})"`, L = (k, w) => `fill="none" stroke="var(--${k})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
@@ -31,7 +31,7 @@ const pic = (i, tone) => {
   return P[i].src ? `<img class="pic" src="${esc(P[i].src)}" alt="" draggable="false" data-k="${i}">`
     : `<svg class="pic ${tone || tones[i % 8]}" aria-hidden="true"><use href="#s${i % 8}" width="100%" height="100%"/></svg>`;
 };
-$("scene").innerHTML = pic(at0.opening, "dusk") + (P[at0.opening].src ? `<div style="position:absolute;inset:0;background:linear-gradient(#0a0f2466 30%,#0a0f24e0)"></div>` : "");
+$("scene").innerHTML = pic(at0.opening, "dusk") + (P[at0.opening].src ? `<div class="shade"></div>` : "");
 $("art").innerHTML = pic(at0.player); $("dp").innerHTML = pic(at0.phone, "t1"); $("mug").innerHTML = pic(at0.badge); $("under").innerHTML = pic(at0.hidden);
 
 // ---------- music ----------
