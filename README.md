@@ -1,7 +1,7 @@
 # Happy birthday, Papa
 
-An elegant birthday website built around a wristwatch that shows the real time, with a letter, three moments, reasons for thanks, four promises and a candle to blow out.
+A cinematic birthday surprise: curtains, a countdown and balloons, then a moving photo ribbon, polaroids to drag, a magazine to page through, a photo wall, a rub-to-reveal picture, a swinging badge and a phone that types messages.
 
-- **Change the words:** edit `config.js`.
-- **Add photos:** put them in a `photos` folder and set `photo: "photos/1.jpg"` in the `moments` part of `config.js`.
+- **Change the words:** edit `config.js`. Add his age there to show it after the countdown.
+- **Add photos:** put them in a `photos` folder and set `src: "photos/1.jpg"` in the `photos` part of `config.js`.
 - **Run it:** open `index.html` in a browser. There is nothing to install.
