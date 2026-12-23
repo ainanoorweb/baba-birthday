@@ -25,9 +25,10 @@ const CONFIG = {
   intro: "Every picture in this strip is a small thank you. For the time, the patience and all the things you did without being asked.",
 
   letter: [
-    "Today is yours, so please sit down and let everyone else do the running around for once.",
-    "Thank you for the quiet things. For asking if I have eaten, for waiting up, for fixing what broke and never making a fuss about it.",
-    "I hope this year brings you good health and plenty of reasons to laugh. You deserve every bit of it."
+    "Happy birthday to the strongest man I know. People see your serious look, your proud moustache and your rings. I see the softest heart behind them.",
+    "Everything I am today began with you. You worked hard so that my life could be easier, and you carried your worries quietly so that I would never have to feel them.",
+    "I may not say it often, but I notice it all, and I am grateful for every bit of it. Your dreams for me are my dreams now.",
+    "May Allah bless you with good health, a long life and endless happiness. I am so proud to be your daughter. I love you, Baba."
   ],
 
   reasons: [

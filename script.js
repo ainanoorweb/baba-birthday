@@ -127,7 +127,7 @@ document.querySelectorAll(".pol").forEach(el => {
 const sides = [
   pic(at0.cover) + `<div class="in cover"><div class="mast" style="${C.papa.length > 4 ? `font-size:calc(var(--w)*${1.3 / C.papa.length})` : ""}">${papa.toUpperCase()}</div><div class="lo"><b>The birthday<br>issue</b><span>A letter, five reasons<br>and four promises</span></div></div>`,
   pic(at0.page),
-  `<div class="in"><h3>Dear ${papa},</h3>${C.letter.map(t => `<p>${esc(t)}</p>`).join("")}<p class="sign">${esc(C.from)}</p></div>`,
+  `<div class="in note"><h3>Dear ${papa},</h3>${C.letter.map(t => `<p>${esc(t)}</p>`).join("")}<p class="sign"><small>Your loving daughter,</small>${esc(C.from)}</p></div>`,
   `<div class="in"><h3>Reasons I am grateful for you</h3><ul>${C.reasons.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`,
   `<div class="four">${at0.four.map(i => `<div>${pic(i)}</div>`).join("")}</div>`,
   pic(at0.quote) + `<div class="in quote"><h3>Wherever you are is home</h3></div>`,
