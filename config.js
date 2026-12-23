@@ -1,7 +1,7 @@
 // Yahan se poori website personalise hoti hai. Sirf quotes ke andar ka text badlein.
 const CONFIG = {
   papa: "Papa",                 // e.g. "Abbu", "Baba", ya unka naam
-  from: "Aapki beti",           // e.g. apna naam
+  from: "Aina Noor",            // e.g. apna naam
 
   letter: [
     "Aaj ka din aapka hai, so please sit down, put your feet up and let everyone else do the running around for once.",
