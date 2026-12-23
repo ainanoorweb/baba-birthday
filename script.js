@@ -25,14 +25,14 @@ const drawings = [
   `<rect width="300" height="300" ${V("b")}/><circle cx="238" cy="58" r="26" ${V("d")}/><g ${V("d")}><circle cx="40" cy="40" r="2.5"/><circle cx="96" cy="70" r="2"/><circle cx="150" cy="30" r="2.5"/><circle cx="188" cy="86" r="2"/><circle cx="276" cy="120" r="2"/></g><path d="M0 214Q150 176 300 218V300H0z" ${V("c")}/><path d="M78 156H222V252H78z" ${V("a")}/><path d="M60 160L150 86L240 160z" ${V("c")}/><rect x="190" y="92" width="20" height="44" ${V("c")}/><g ${V("d")}><rect x="96" y="176" width="34" height="34"/><rect x="170" y="176" width="34" height="34"/><path d="M136 252V206Q150 192 164 206V252z"/></g><path d="M113 176V210M96 193H130M187 176V210M170 193H204" ${L("a", 3)}/><path d="M136 252H164L196 300H104z" ${V("d")} opacity=".3"/>`
 ];
 $("defs").innerHTML = drawings.map((d, i) => `<symbol id="s${i}" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">${d}</symbol>`).join("");
-const P = C.photos, tones = ["t2", "t1", "t2", "t0", "t1", "t2", "t3", "t1"];
+const P = C.photos, at0 = C.places, tones = ["t2", "t1", "t2", "t0", "t1", "t2", "t3", "t1"];
 const pic = (i, tone) => {
   i %= P.length;
-  return P[i].src ? `<img class="pic" src="${esc(P[i].src)}" alt="" draggable="false">`
+  return P[i].src ? `<img class="pic" src="${esc(P[i].src)}" alt="" draggable="false" data-k="${i}">`
     : `<svg class="pic ${tone || tones[i % 8]}" aria-hidden="true"><use href="#s${i % 8}" width="100%" height="100%"/></svg>`;
 };
-$("scene").innerHTML = pic(3, "dusk") + (P[3].src ? `<div style="position:absolute;inset:0;background:#0a0f24a0"></div>` : "");
-$("art").innerHTML = pic(3); $("dp").innerHTML = pic(3, "t1"); $("mug").innerHTML = pic(3); $("under").innerHTML = pic(3);
+$("scene").innerHTML = pic(at0.opening, "dusk") + (P[at0.opening].src ? `<div style="position:absolute;inset:0;background:linear-gradient(#0a0f2466 30%,#0a0f24e0)"></div>` : "");
+$("art").innerHTML = pic(at0.player); $("dp").innerHTML = pic(at0.phone, "t1"); $("mug").innerHTML = pic(at0.badge); $("under").innerHTML = pic(at0.hidden);
 
 // ---------- music ----------
 let audio, ending;
@@ -104,17 +104,17 @@ function whileSeen(el, fn) {
 
 // ---------- picture ribbon ----------
 $("strip").innerHTML = `<path id="rail" fill="none" d="M-120 520C120 560 420 540 640 420C800 330 860 90 720 70C570 50 560 330 720 420C900 520 1180 440 1560 180"/>` +
-  Array.from({ length: 26 }, (_, i) => { const k = i % P.length; return `<g class="fr"><rect x="-37" y="-41" width="74" height="82" fill="#fff" stroke="#d8d8d8"/>${P[k].src ? `<image href="${esc(P[k].src)}" x="-32" y="-36" width="64" height="72" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1)"/>` : `<svg class="bw" x="-32" y="-36" width="64" height="72"><use href="#s${k % 8}" width="64" height="72"/></svg>`}</g>`; }).join("");
+  Array.from({ length: 27 }, (_, i) => { const k = i % P.length; return `<g class="fr"><rect x="-37" y="-41" width="74" height="82" fill="#fff" stroke="#d8d8d8"/>${P[k].src ? `<image href="${esc(P[k].small || P[k].src)}" x="-32" y="-36" width="64" height="72" preserveAspectRatio="xMidYMid slice" ${P[k].small ? "" : 'style="filter:grayscale(1)"'}/>` : `<svg class="bw" x="-32" y="-36" width="64" height="72"><use href="#s${k % 8}" width="64" height="72"/></svg>`}</g>`; }).join("");
 const rail = $("rail"), len = rail.getTotalLength(), frames = [...document.querySelectorAll(".fr")];
 const spots = Array.from({ length: 601 }, (_, i) => { const a = rail.getPointAtLength(len * i / 600), b = rail.getPointAtLength(Math.min(len, len * i / 600 + 2)), z = rail.getPointAtLength(Math.max(0, len * i / 600 - 2)); return [a.x, a.y, Math.atan2(b.y - z.y, b.x - z.x) * 57.3]; });
 const slide = () => { const t = calm ? 0 : performance.now() / 60000; frames.forEach((f, i) => { const [x, y, r] = spots[Math.floor((i / frames.length + t) % 1 * 600)]; f.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})`); }); };
 slide(); if (!calm) whileSeen($("strip"), slide);
 
 // ---------- polaroids ----------
-const wide = [[3, 6, -6], [27, 0, 4], [52, 5, -3], [78, 1, 6], [13, 50, 5], [38, 47, -5], [63, 51, 3], [81, 47, -4]];
-const slim = [[1, 1, -5], [52, 3, 4], [4, 26, 3], [50, 28, -4], [0, 51, -3], [53, 52, 5], [3, 76, 4], [51, 75, -3]];
+const wide = [[0, 6, -5], [20.5, 0, 4], [41, 5, -3], [62, 0, 4], [83, 5, -4], [8, 51, 4], [30.5, 48, -4], [53, 52, 3], [75.5, 48, -3]];
+const slim = [[1, 1, -5], [52, 2, 4], [4, 21, 3], [50, 22, -4], [0, 41, -3], [53, 42, 5], [3, 61, 4], [51, 61, -3], [27, 81, 3]];
 const places = innerWidth > 700 ? wide : slim;
-$("pins").innerHTML = P.slice(0, 8).map((p, i) => `<div class="pol" style="left:${places[i][0]}%;top:${places[i][1]}%;rotate:${places[i][2]}deg"><div>${pic(i)}</div><p>${esc(p.caption)}</p></div>`).join("");
+$("pins").innerHTML = P.slice(0, 9).map((p, i) => `<div class="pol" style="left:${places[i][0]}%;top:${places[i][1]}%;rotate:${places[i][2]}deg"><div>${pic(i)}</div><p>${esc(p.caption)}</p></div>`).join("");
 let top = 1;
 document.querySelectorAll(".pol").forEach(el => {
   let x = 0, y = 0, from;
@@ -125,12 +125,12 @@ document.querySelectorAll(".pol").forEach(el => {
 
 // ---------- magazine ----------
 const sides = [
-  pic(3) + `<div class="in cover"><div class="mast" style="${C.papa.length > 4 ? `font-size:calc(var(--w)*${1.3 / C.papa.length})` : ""}">${papa.toUpperCase()}</div><div class="lo"><b>The birthday<br>issue</b><span>A letter, five reasons<br>and four promises</span></div></div>`,
-  pic(0),
+  pic(at0.cover) + `<div class="in cover"><div class="mast" style="${C.papa.length > 4 ? `font-size:calc(var(--w)*${1.3 / C.papa.length})` : ""}">${papa.toUpperCase()}</div><div class="lo"><b>The birthday<br>issue</b><span>A letter, five reasons<br>and four promises</span></div></div>`,
+  pic(at0.page),
   `<div class="in"><h3>Dear ${papa},</h3>${C.letter.map(t => `<p>${esc(t)}</p>`).join("")}<p class="sign">${esc(C.from)}</p></div>`,
   `<div class="in"><h3>Reasons I am grateful for you</h3><ul>${C.reasons.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`,
-  `<div class="four">${[1, 2, 4, 6].map(i => `<div>${pic(i)}</div>`).join("")}</div>`,
-  pic(7) + `<div class="in quote"><h3>Wherever you are is home</h3></div>`,
+  `<div class="four">${at0.four.map(i => `<div>${pic(i)}</div>`).join("")}</div>`,
+  pic(at0.quote) + `<div class="in quote"><h3>Wherever you are is home</h3></div>`,
   `<div class="in"><h3>Four promises, yours to keep</h3><ul>${C.promises.map(p => `<li><b>${esc(p.title)}</b><span>${esc(p.note)}</span></li>`).join("")}</ul></div>`,
   `<div class="in fin"><h2>Here is to many more, ${papa}</h2></div>`
 ];
@@ -154,7 +154,7 @@ $("book").onclick = e => { const r = $("shelf").getBoundingClientRect(); go(solo
 turnTo(0);
 
 // ---------- picture wall ----------
-$("grid").innerHTML = [6, 0, 3, 1, 4, 7, 5].map(i => `<div>${pic(i)}</div>`).join("");
+$("grid").innerHTML = at0.wall.map(i => `<div>${pic(i)}</div>`).join("");
 if (!calm) whileSeen($("wall"), () => {
   const r = $("wall").getBoundingClientRect(), t = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight) * 1.25));
   $("grid").style.transform = `scale(${(1 + 1.6 * (1 - t) ** 2).toFixed(4)})`;
@@ -216,6 +216,17 @@ else {
   }, { threshold: .4 });
   seen.observe(document.querySelector(".case"));
 }
+
+// ---------- keep faces in view, whatever shape the frame is ----------
+const aim = new ResizeObserver(all => all.forEach(({ target: m }) => frame(m)));
+function frame(m) {
+  const w = m.clientWidth, h = m.clientHeight, [fx, fy] = P[m.dataset.k].face || [.5, .5];
+  if (!m.naturalWidth || !w || !h) return;
+  const s = Math.max(w / m.naturalWidth, h / m.naturalHeight), W = m.naturalWidth * s, H = m.naturalHeight * s;
+  const off = (box, full, f) => Math.min(0, Math.max(box - full, box / 2 - full * f));
+  m.style.objectPosition = `${off(w, W, fx)}px ${off(h, H, fy)}px`;
+}
+document.querySelectorAll("img.pic").forEach(m => { m.onload = () => frame(m); aim.observe(m); frame(m); });
 
 let was = innerWidth;
 addEventListener("resize", () => {
